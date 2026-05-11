@@ -13,7 +13,7 @@
 </p>
 
 > Spin up `docker-compose.yml` stacks from your Gleam tests.
-> Pago hands you typed services; the lifecycle (up + body + down) is on autopilot.
+> Pago hands you typed services; the lifecycle (up + body + down) runs automatically.
 
 Companion to [`testcontainer`](https://hex.pm/packages/testcontainer):
 use it when you have an existing compose file and want it as the source
@@ -98,7 +98,7 @@ use stack <- testcontainer.with_standalone_formula(f)
 
 ### Parser (testable without Docker)
 
-- `parse_services_json(path, json_str)` — feed it the output of
+- `parse_services_json(path, json_str)`: feed it the output of
   `docker compose config --format json` and validate parsing.
 
 ### Errors (`testcontainer_compose/error`)
@@ -149,14 +149,10 @@ TESTCONTAINERS_INTEGRATION=true gleam test   # Integration tests (Docker require
 
 ## See also
 
-- [`testcontainer`](https://github.com/lupodevelop/testcontainer) — the
-  core container runner
-- [`testcontainer_formulas`](https://github.com/lupodevelop/testcontainer_formulas) —
-  pre-built formulas for Postgres / Redis / MySQL / RabbitMQ / Mongo
-- [`testcontainer_dockerfile`](https://github.com/lupodevelop/testcontainer_dockerfile) —
-  build custom images from a Dockerfile at test time
-- [`testcontainer_formulas_builder`](https://github.com/lupodevelop/testcontainer_formulas_builder) —
-  visual builder + codegen, also accepts Dockerfile / compose uploads
+- [`testcontainer`](https://github.com/lupodevelop/testcontainer): core container runner
+- [`testcontainer_formulas`](https://github.com/lupodevelop/testcontainer_formulas): pre-built formulas for Postgres, Redis, MySQL, RabbitMQ, Mongo
+- [`testcontainer_dockerfile`](https://github.com/lupodevelop/testcontainer_dockerfile): build custom images from a Dockerfile at test time
+- [`testcontainer_formulas_builder`](https://github.com/lupodevelop/testcontainer_formulas_builder): visual builder + codegen, also accepts Dockerfile / compose uploads
 
 Full API docs: <https://hexdocs.pm/testcontainer_compose>
 
